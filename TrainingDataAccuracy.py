@@ -11,6 +11,8 @@ def main():
     data = torch.utils.data.TensorDataset(images, targets)
     dataLoader = torch.utils.data.DataLoader(data, batch_size=128, shuffle=True, num_workers=0)
 
+    avg = []
+
     AlexNet.eval()
     with torch.no_grad():
         for x, y in dataLoader:
@@ -19,8 +21,9 @@ def main():
 
             guess = torch.argmax(AlexNet(x), dim=1)
             correct = sum((guess == y))
-            print(correct / y.shape[0])
+            avg.append(correct / y.shape[0])
 
+    print(sum(avg) / len(avg))
 
 if __name__ == "__main__":
     main()
