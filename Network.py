@@ -17,8 +17,8 @@ class AlexNet(nn.Module):
 
         self.conv4 = nn.Conv2d(in_channels=256, out_channels=100, kernel_size=3)
 
-        self.linear5 = nn.Linear(1600, 100)
-        self.linear6 = nn.Linear(100, 100)
+        self.linear5 = nn.Linear(1600, 50)
+        self.linear6 = nn.Linear(50, 100)
 
     def forward(self, x):
         # print("input", x.abs().mean().item())

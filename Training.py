@@ -1,11 +1,14 @@
 import torch
 import Network
+import os
 
 def main():
     device = torch.device("cuda")
 
     AlexNet = Network.AlexNet().to(device)
-    AlexNet.load_state_dict(torch.load("Model.pt"))
+    if(os.path.exists("Model.pt")):
+        AlexNet.load_state_dict(torch.load("Model.pt"))
+
     optim = torch.optim.SGD(AlexNet.parameters(), lr=0.1, momentum=0.5, weight_decay=0.0005)
     loss_fn = torch.nn.CrossEntropyLoss().to(device)
 
