@@ -22,9 +22,9 @@ class AlexNet(nn.Module):
 
     def forward(self, x):
         # print("input", x.abs().mean().item())
-        # x = self.norm(self.activationFuncion(self.conv1(x)))
-        x = self.activationFuncion(self.conv1(x))
+        x = self.norm(self.activationFuncion(self.conv1(x)))
         x = self.pool(x)
+        # x = self.activationFuncion(self.conv1(x))
         # print("conv1:", x.abs().mean().item())
 
         x = self.norm(self.activationFuncion(self.conv2(x)))
