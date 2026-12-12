@@ -6,7 +6,7 @@ import Network
 import torch
 
 base_dir = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
-data_path = os.path.join(base_dir, "data", "Testing_Processed_Images.pt")
+data_path = os.path.join(base_dir, "Testing_Processed_Images.pt")
 model_path = os.path.join(base_dir, "Model.pt")
 
 dataset = torch.load(data_path, map_location="cpu")
@@ -18,9 +18,11 @@ x, y = dataset
 AlexNet.eval()
 
 with torch.no_grad():
-    correct = (torch.argmax(AlexNet(x), dim=1) == y).sum()
+    correct = 0
+    for i in range(0, x.shape[0], 500):
+        out = AlexNet(x[i:i + 500])
+        correct += (torch.argmax(out, dim=1) == y[i:i + 500]).sum().item()
 
-    percentage = correct / y.shape[0]
-    print(percentage)
+print(f"Accuracy: {correct / y.shape[0]:.2%}")
 
 input("Press Enter to exit...")
