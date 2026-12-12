@@ -18,7 +18,7 @@ Paper: [ImageNet Classification with Deep Convolutional Neural Networks](https:/
 | Measure | Accuracy |
 | --- | --- |
 | Testing (best) | 42.10% |
-| Testing (current) | 32.64% |
+| Testing (current) | 38.97% |
 | Training | 40.88% |
 
 ## Network
