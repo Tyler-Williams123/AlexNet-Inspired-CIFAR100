@@ -15,9 +15,9 @@ class AlexNet(nn.Module):
 
         self.conv3 = nn.Conv2d(in_channels=128, out_channels=100, kernel_size=3, padding=0)
 
-        # self.conv4 = nn.Conv2d(in_channels=256, out_channels=100, kernel_size=3)
+        self.conv4 = nn.Conv2d(in_channels=100, out_channels=100, kernel_size=3)
 
-        self.linear5 = nn.Linear(900, 100)
+        self.linear5 = nn.Linear(100, 100)
         self.linear6 = nn.Linear(100, 100)
 
     def forward(self, x):
@@ -36,7 +36,7 @@ class AlexNet(nn.Module):
         x = self.pool(x)
         # print("conv3:", x.abs().mean().item())
 
-        # x = self.activationFuncion(self.conv4(x))
+        x = self.activationFuncion(self.conv4(x))
         # x = self.pool(x)
         # print("conv4:", x.abs().mean().item())
 
